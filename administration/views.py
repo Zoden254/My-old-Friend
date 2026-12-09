@@ -1,8 +1,10 @@
 import requests
+from django.core.cache import cache
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth import authenticate, login, logout
 from django.db.models import Exists, Count, OuterRef, Value, BooleanField
+from django.views.decorators.cache import never_cache
 from django.contrib import messages
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -12,7 +14,7 @@ from feeds.models import *
 
 # Create your views here.
 
-
+@never_cache
 def home(request):
     if request.user.is_authenticated:
         user_reacted = Exists(Reaction.objects.filter(feed=OuterRef("pk"), reactor=request.user))
@@ -65,7 +67,6 @@ def login_view(request):
             return redirect('admin_app:login')
     return render(request, "full-login-page.html")
 
-
 def logout_view(request):
     logout(request)
     return redirect('admin_app:home')
@@ -96,12 +97,20 @@ def signup(request):
 def v_nav(request):
     return render(request, "partials/vertical-nav.html")
 
+@never_cache
 @login_required(login_url="admin_app:login")
 def friends(request):
-    suggestions = md.User.objects.exclude(id=request.user.id).exclude(id__in=request.user.friends.values_list('id', flat=True))
-    suggestions = suggestions.exclude(id__in=request.user.friendrequest_received.values_list('from_user__id', flat=True))
-    suggestions = suggestions.exclude(id__in=request.user.friendrequest_sent.values_list('to_user__id', flat=True))
 
+    cache_key = f"friend_suggestions_{request.user.id}"
+
+    suggestions = cache.get(cache_key)
+
+    if suggestions is None:
+        suggestions = md.User.objects.exclude(id=request.user.id).exclude(id__in=request.user.friends.values_list('id', flat=True))
+        suggestions = suggestions.exclude(id__in=request.user.friendrequest_received.values_list('from_user__id', flat=True))
+        suggestions = suggestions.exclude(id__in=request.user.friendrequest_sent.values_list('to_user__id', flat=True))
+
+        cache.set(cache_key, suggestions, 300)
     requests_received = md.User.objects.filter(id__in=request.user.friendrequest_received.values_list('from_user__id', flat=True))
     requests_sent = md.User.objects.filter(id__in=request.user.friendrequest_sent.values_list('to_user__id', flat=True))
     
@@ -124,6 +133,7 @@ def accept_request(request, id):
 
 @require_POST
 def send_request(request, id):
+    cache.delete(f"friend_suggestions_{request.user.id}")
     to = md.User.objects.get(id=id)
     request_sent = md.FriendRequest(from_user=request.user, to_user=to)
     request_sent.save()
@@ -131,13 +141,12 @@ def send_request(request, id):
 
 @require_POST
 def cancel_request(request, id):
+    cache.delete(f"friend_suggestions_{request.user.id}")
     request = get_object_or_404(md.FriendRequest, from_user=request.user, to_user=User.objects.get(id=id))
     request.delete()
     return HttpResponse("<a class='m-2 bg-gray-500 text-white rounded-3xl ml-auto p-2'>Request Canceled</a>")
 
-def profile_press(request):
-    return render(request, "partials/profile-press.html")
-
+@never_cache
 def profile(request, username):
     user = get_object_or_404(md.User, username=username)
     

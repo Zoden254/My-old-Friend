@@ -3,8 +3,10 @@ from django.http import HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import *
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.cache import never_cache
 
 # Create your views here.
+@never_cache
 @login_required(login_url='/login/')
 def react(request, feedID):
     feed = Feed.objects.get(id=feedID)
@@ -31,6 +33,7 @@ def post_comment(request, id):
     else:
         return HttpResponse("&nbsp;")
 
+@never_cache
 def comments(request, id):
     comments = Comment.objects.filter(feed=Feed.objects.get(id=id))
     return render(request, "partials/comments.html", {'comments' : comments})

@@ -7,4 +7,5 @@ urlpatterns = [
     path('users/', views.UsersList.as_view()),
     path('user/<int:pk>/', views.UserDetails.as_view()),
     path('notifications/', views.NotificationsList.as_view()),
+    #path('feeds/', views.FeedDetails.as_view()),
 ]

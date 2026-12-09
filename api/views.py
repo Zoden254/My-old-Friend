@@ -2,6 +2,7 @@ from django.shortcuts import render
 from rest_framework import generics
 from . import serializers
 from administration import models
+#from feeds.models import *
 # Create your views here.
 
 class UsersList(generics.ListAPIView):
@@ -16,3 +17,7 @@ class UserDetails(generics.RetrieveUpdateDestroyAPIView):
 class NotificationsList(generics.ListAPIView):
     serializer_class = serializers.NotificationsSerializer
     queryset = models.Notification.objects.all()
+
+#class FeedDetails(generics.RetrieveUpdateAPIView):
+#    serializer_class = serializers.FeedsSerializer
+#    queryset = Feed.objects.all()

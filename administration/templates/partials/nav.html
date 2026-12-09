@@ -46,8 +46,16 @@
         
         
         <div class="relative">
-        <img src="{{request.user.profile_pic.url}}" class="size-9 mr-4 rounded-full object-cover" hx-get="{% url "admin_app:profile-press" %}" hx-target="#profile-press" hx-swap="innerHTML">
-            <div id="profile-press"></div>
+        <img src="{{request.user.profile_pic.url}}" class="size-9 mr-4 rounded-full object-cover cursor-pointer" 
+            onclick="document.getElementById('profile-press').classList.toggle('hidden')" 
+            hx-target="#profile-press" 
+            hx-swap="innerHTML">
+            <div id="profile-press" class="hidden">
+                <div class="absolute -left-12 rounded-2xl sm:w-40 sm:-left-25 bg-gray-200/50 h-30 text-center z-50 w-30 inset-0 top-12 right-10">
+                <a href="{% url "admin_app:profile" request.user.username %}" class="p-2 m-2 inline-block text-green-500">View Profile</a><br>
+                <a hx-get="{% url "admin_app:logout" %}" hx-push-url="true" hx-target="#main-content" class="p-2 hover:cursor-pointer inline-block text-red-600  border-t border-gray-400">Logout</a>
+                </div>
+            </div>
         </div>
         {% else %}
         <div class="ml-auto">
@@ -57,4 +65,4 @@
         {% endif %}
     <div>
 
-    </nav>
+</nav>

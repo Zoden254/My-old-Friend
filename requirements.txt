@@ -9,3 +9,4 @@ django-cloudinary-storage
 Pillow
 django-htmx
 djangorestframework
+django_tailwind_cli

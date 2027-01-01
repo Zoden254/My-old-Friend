@@ -12,14 +12,17 @@
 {% endif %}
     <div id="partial-login" ></div>
     <div id="vertical-nav"></div>
+
 {% if not user.is_authenticated %}
+<div class="p-3">
+  <p class='font-bold border text-white bg-green-500 animate-pulse text-center rounded p-2'>Sign up or Login to access all features including connecting with friends and Uploading feeds</p>
+</div>
+{% endif %}
 
 <div>
-  {% include "partials/feeds.html" %}
+    <div>{% include "partials/feeds.html" %}</div>
 </div>
-
-  <!-- Footer / Trust Indicators -->
-  <footer class="relative z-10 w-full max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 border-t border-white/10">
+<footer class="relative z-10 w-full max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 border-t border-white/10">
     <p>© 2026 My Old Friend. All rights reserved.</p>
     <div class="flex space-x-6 mt-4 sm:mt-0">
       <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
@@ -27,18 +30,6 @@
       <a href="#" class="hover:text-white transition-colors">Support</a>
     </div>
   </footer>
-
-</div>
-
-{% else %}
-
-<div>
-    <div>{% include "partials/feeds.html" %}</div>
-</div>
-
-{% endif %}
-
-
 
 </div>
 {% endblock content %}

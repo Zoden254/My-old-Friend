@@ -147,6 +147,7 @@ def cancel_request(request, id):
     return HttpResponse("<a class='m-2 bg-gray-500 text-white rounded-3xl ml-auto p-2'>Request Canceled</a>")
 
 @never_cache
+@login_required(login_url="admin_app:login")
 def profile(request, username):
     user = get_object_or_404(md.User, username=username)
     

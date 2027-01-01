@@ -31,7 +31,7 @@
         </div>
     
         <!--Reaction, Comment & Share div-->    
-        <div class="grid grid-cols-3 w-fit [&>a]:m-2 [&>a]:p-2 [&>a]: [&>a]:rounded-full bg-blue-500">
+        <div class="grid grid-cols-3 w-fit [&>a]:m-2 [&>a]:p-2 [&>a]: [&>a]:rounded-full">
             
             <a hx-post="{% url "feeds:react" feed.id %}" hx-target="#reaction-{{feed.id}}" hx-swap="innerHTML" id="reaction-{{feed.id}}" class="flex cursor-pointer flex-col justify-center items-center">
                 

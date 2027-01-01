@@ -13,26 +13,29 @@
         <div class="[&>label]:font-bold [&>label]:mr-3 [&>label]:text-right [&>input]:bg-gray-100 [&>input]:p-2 [&>input]:rounded-2xl [&>input]:w-fit sm:grid sm:grid-cols-2 gap-y-2">
         
         <label for="username">Username</label>
-        <input type="text" name="username" placeholder="eg. DenzelOti" autocomplete="one-time-code">
+        <input type="text" name="username" placeholder="eg. DenzelOti" autocomplete="one-time-code" required>
         
         <label for="f_name">First name</label>
-        <input name="f_name" type="text">
+        <input name="f_name" type="text" required>
         
         <label for="l_name">Last name</label>
-        <input type="text" name="l_name">
+        <input type="text" name="l_name" required>
         
         <label for="email">Email</label>
-        <input type="email" name="email" placeholder="eg. user@gmail.com">
+        <input type="email" name="email" placeholder="eg. user@gmail.com" required>
         
         <label for="password">Create Password</label>
-        <input type="password" name="password" autocomplete="one-time-code">
+        <input type="password" name="password" autocomplete="one-time-code" required>
 
         <label for="password2">Re-enter Password</label>
-        <input type="password" name="password2" autocomplete="one-time-code">
+        <input type="password" name="password2" autocomplete="one-time-code" required>
         
         </div>
             <div class="buttons mt-4 text-center">
-                <button class="bg-black p-2 text-white rounded hover:bg-white hover:text-black hover:border m-3" hx-get="/" hx-target="body" hx-push-url="true">Cancel</button>
+                <button class="bg-black p-2 text-white rounded hover:bg-white hover:text-black hover:border m-3"
+                    onclick="document.getElementById('partial-signup').classList.toggle('hidden')"
+                    type="button"
+                    >Cancel</button>
                 <button class="bg-blue-500 p-2 text-white rounded hover:bg-white hover:text-blue-500 hover:border m-3" type="submit">Sign Up</button>
 
             </div>

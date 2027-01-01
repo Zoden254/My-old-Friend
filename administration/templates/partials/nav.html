@@ -43,8 +43,6 @@
             </div>
         </div>
         
-        
-        
         <div class="relative">
         <img src="{{request.user.profile_pic.url}}" class="size-9 mr-4 rounded-full object-cover cursor-pointer" 
             onclick="document.getElementById('profile-press').classList.toggle('hidden')" 
@@ -59,8 +57,23 @@
         </div>
         {% else %}
         <div class="ml-auto">
-        <button hx-get="{% url "admin_app:login" %}" hx-target="#partial-login" hx-swap="innerHTML" class="text-sm font-medium bg-black hover:bg-black/20 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full transition-all">Login</button>
-        <button hx-get="{% url "admin_app:signup" %}" hx-target="#partial-login" hx-swap="innerHTML" class="text-sm font-medium bg-black hover:bg-black/20 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full transition-all">Sign Up</button>
+        {% comment %} <button hx-get="{% url "admin_app:login" %}" hx-target="#partial-login" hx-swap="innerHTML" class="text-sm font-medium bg-black hover:bg-black/20 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full transition-all">Login</button> {% endcomment %}
+        <button
+            onclick="document.getElementById('partial-login').classList.toggle('hidden')" 
+            class="text-sm font-medium bg-black hover:bg-black/20 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full transition-all">Login</button>
+        {% comment %} <button hx-get="{% url "admin_app:signup" %}" hx-target="#partial-login" hx-swap="innerHTML" class="text-sm font-medium bg-black hover:bg-black/20 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full transition-all">Sign Up</button> {% endcomment %}
+        <button
+            onclick="document.getElementById('partial-signup').classList.toggle('hidden')"
+            class="text-sm font-medium bg-black hover:bg-black/20 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full transition-all">Sign Up</button>
+        </div>
+
+        <div class="hidden" id="partial-login">
+            {% include "partials/login.html" %}
+
+        </div>
+
+        <div class="hidden" id="partial-signup">
+            {% include "partials/signup.html" %}
         </div>
         {% endif %}
     <div>

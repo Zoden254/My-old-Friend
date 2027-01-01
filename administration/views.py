@@ -81,7 +81,7 @@ def signup(request):
         password2 = request.POST['password2']
 
         if username not in md.User.objects.values_list('username', flat=True):
-            new_user = md.User.objects.create_user(username=username, email=email, profile_pic="profile-pics/blank_profile.jpg", password=password, first_name=firstname, last_name=lastname)
+            new_user = md.User.objects.create_user(username=username, email=email, password=password, first_name=firstname, last_name=lastname)
         else:
             messages.error(request, "Username already used.")
             return redirect('admin_app:signup')

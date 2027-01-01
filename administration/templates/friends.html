@@ -19,7 +19,8 @@
     <div>
        <a href="{% url "admin_app:profile" suggestion.username %}" class="flex">
             <div class="flex items-center justify-center border border-blue-200 rounded-4xl my-4 p-2 shadow-md">
-                <img src="{{ suggestion.profile_pic.url }}" class="size-10 rounded-full m-2 object-cover">
+                <img src={% if suggestion.profile_pic %}"{{ suggestion.profile_pic.url }}"{% else %}"/static/images/blank_profile.jpg"{% endif %}
+                    class="size-10 rounded-full m-2 object-cover">
                
                 <p class="m-2 ">{{ suggestion.first_name }} {{ suggestion.last_name }}</p>
                 
@@ -40,7 +41,9 @@
     <div>
        <a href="{% url "admin_app:profile" friend.username %}" class="flex">
         <div class="flex items-center border border-gray-200 rounded-3xl my-4 ">
-            <img src="{{ friend.profile_pic.url }}" class="size-10 rounded-full m-2 object-cover">
+            <img 
+                src={% if friend.profile_pic %}"{{ friend.profile_pic.url }}"{% else %}"/static/images/blank_profile.jpg"{% endif %}
+                class="size-10 rounded-full m-2 object-cover">
             <div>
             <p>{{ friend.first_name }} {{ friend.last_name }}</p>
             <p class="opacity-50">@{{ friend.username }}</p>
@@ -59,7 +62,9 @@
     <div>
        <a href="{% url "admin_app:profile" everyone.username %}" class="flex">
         <div class="flex items-center border border-gray-200 rounded-3xl my-4 ">
-            <img src="{{ everyone.profile_pic.url }}" class="size-10 rounded-full m-2 object-cover">
+            <img 
+                src={% if everyone.profile_pic %}"{{ everyone.profile_pic.url }}"{% else %}"/static/images/blank_profile.jpg" {% endif %}
+                class="size-10 rounded-full m-2 object-cover">
             <div>
             <p>{{ everyone.first_name }} {{ everyone.last_name }}</p>
             <p class="opacity-50">@{{ everyone.username }}</p>
@@ -79,7 +84,8 @@
     <div>
        <a href="{% url "admin_app:profile" everyone.username %}" class="flex">
         <div class="flex items-center border border-gray-200 rounded-3xl my-4 ">
-            <img src="{{ everyone.profile_pic.url }}" class="size-10 rounded-full m-2 object-cover">
+            <img src={% if everyone.profile_pic %}"{{ everyone.profile_pic.url }}"{% else %}"/static/images/blank_profile.jpg" {% endif %}
+                class="size-10 rounded-full m-2 object-cover">
             <div>
             <p>{{ everyone.first_name }} {{ everyone.last_name }}</p>
             <p class="opacity-50">@{{ everyone.username }}</p>

@@ -6,27 +6,6 @@
 
 {% include "partials/nav.html" %}
 
-<!--
-<div class="flex flex-col z-50 bg-gray-100 justify-center items-center p-4">
-    
-<img src="{{ user.profile_pic.url }}" class="size-60 rounded-full shadow-md border-4 object-cover border-gray-200">
-
-</div>
-
-<div class="flex flex-col bg-gray-100 z-50 justify-center items-center w-full sticky top-0">
-    <p class="text-2xl font-bold"></p>
-    <p class="text-sm opacity-55">@{{ user.username }}</p>
-    {% if user.bio %}
-    <p class="text-sm opacity-60 p-2">{{ user.bio }}</p>
-    {% endif %}
-    <div class="grid w-full grid-cols-3 m-2 text-center mx-3 gap-2 [&>a]:bg-gray-200 [&>a]:p-2 [&>a]:border [&>a]:border-gray-50">
-        <a href="#">Feeds</a>
-        <a href="#">Feeds</a>
-        <a href="#">Feeds</a>
-    </div>
-</div>
-
--->
 <div class="flex flex-col z-50 bg-gray-100 justify-center items-center p-4">
     
 <body class="font-sans antialiased text-gray-900 leading-normal tracking-wider bg-cover top-10"
@@ -43,7 +22,7 @@
             <div class="p-4 md:p-12 text-center lg:text-left">
                 <!-- Image for mobile view-->
                 <div class="block lg:hidden rounded-full shadow-xl mx-auto -mt-16 h-48 w-48 bg-cover bg-center"
-                    style="background-image: url('{{ user.profile_pic.url }}')"></div>
+                    style="background-image: url({% if user.profile_pic %}'{{ user.profile_pic.url }}'{% else %}'/static/images/blank_profile.jpg'{% endif %})"></div>
 
                 <h1 class="text-3xl font-bold pt-8 lg:pt-0">{{ user.first_name }} {{ user.last_name }}</h1>
                 <div class="mx-auto lg:mx-0 w-4/5 pt-3 border-b-2 border-green-500 opacity-25"></div>
@@ -143,7 +122,7 @@
         </div>
         <div class="w-full lg:w-2/5">
             <!-- Big profile image for side bar (desktop) -->
-            <img src="{{user.profile_pic.url}}" class="rounded-none lg:rounded-lg shadow-2xl hidden lg:block">
+            <img src={% if user.profile_pic %}"{{user.profile_pic.url}}"{% else %}"/static/images/blank_profile.jpg"{% endif %} class="rounded-none lg:rounded-lg shadow-2xl hidden lg:block">
            
             </div>
     

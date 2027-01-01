@@ -15,7 +15,8 @@
     <div class=" p-2 border border-gray-200 sm:px-20 rounded-3xl m-5 bg-white shadow-md">
         <a href="{% url "admin_app:profile" feed.author %}">
         <div class="flex items-center">
-            <img src="{{ feed.author.profile_pic.url }}" class="size-10 m-3 rounded-full object-cover">
+            <img src={% if feed.author.profile_pic %}"{{ feed.author.profile_pic.url }}"{% else %}"/static/images/blank_profile.jpg" {% endif %}
+            class="size-10 m-3 rounded-full object-cover">
             <div>
                 <p class="font-bold">{{ feed.author.first_name }} {{ feed.author.last_name }}</p>
             </a>

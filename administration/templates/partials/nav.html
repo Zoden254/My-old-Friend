@@ -45,7 +45,7 @@
         
         <div class="relative">
         <img 
-            src={% if request.user.profile_pic %}"{{request.user.profile_pic.url}}"{% else %}"static/images/blank_profile.jpg"{% endif %}
+            src={% if request.user.profile_pic %}"{{request.user.profile_pic.url}}"{% else %}"/static/images/blank_profile.jpg"{% endif %}
             class="size-9 mr-4 rounded-full object-cover cursor-pointer" 
             onclick="document.getElementById('profile-press').classList.toggle('hidden')" 
             hx-target="#profile-press" 

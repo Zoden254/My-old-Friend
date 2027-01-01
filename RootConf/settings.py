@@ -189,9 +189,13 @@ MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / "media"
 
-TAILWIND_CLI_SRC_CSS = "static/css/input.css"
+TAILWIND_CLI_SRC_CSS = "css/input.css"
 
 TAILWIND_CLI_DIST_CSS = "css/style.css"
 
-TAILWIND_CLI_PATH = BASE_DIR / "tailwindcss.exe"
+TAILWIND_CLI_PATH = (
+    BASE_DIR
+    / "tailwindcss.exe"
+    / "tailwindcss-windows-x64-4.3.5.exe"
+)
 

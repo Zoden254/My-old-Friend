@@ -7,4 +7,6 @@ viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>React</title><path
                           
 {% if feed.reaction_count %}
 <p>{{ feed.reaction_count }}</p>
+{% else %}
+<p>&#160;</p>
 {% endif %}

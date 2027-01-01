@@ -21,6 +21,7 @@ def react(request, feedID):
     feed.reaction_count = feed.reactions.count()
     return render(request, "partials/reaction-button.html", {'feed' : feed})
 
+@login_required(login_url="admin_app:login")
 def post_comment(request, id):
     commenter = request.user
     feed = get_object_or_404(Feed, id=id)
